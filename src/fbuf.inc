@@ -5,7 +5,11 @@
 ;   inputs  : none (ES must still hold the PSP segment)
 ;   outputs : CF = 0 and fb_seg = segment of the buffer, or CF = 1 on failure
 ;   changes : flags only (AX and BX are saved)
-
+; Memory layout:
+;   Main .COM block: 64 KB for code, data and stack
+;   Frame buffer: separate 64,000-byte DOS memory block
+;   fb_seg stores the allocated frame-buffer segment
+;   The frame buffer is copied to VGA memory by FlipScreen
 InitMemory:
     push ax
     push bx

@@ -73,11 +73,22 @@ DrawSprite:
     mov  cx, 32
 .rowsok:
     mov  [bp-24], cx
-    mov  si, [bp+6]             ; source row pointer
+       mov  si, [bp+6]
     mov  ax, [bp+8]
-    mov  [bp-28], ax            ; y of the current row
-.rowloop:
-    mov  ax, [bp-28]
+    test ax, ax
+    jns  .yok
+    mov  dx, ax
+    neg  dx
+    cmp  dx, [bp-24]
+    jae  .exit
+    mov  ax, dx
+    shl  ax, 4
+    add  si, ax
+    sub  [bp-24], dx
+    xor  ax, ax
+.yok:
+    mov  [bp-28], ax
+.rowloop:    mov  ax, [bp-28]
     cmp  ax, SCREEN_H
     jae  .nextrow               ; row above or below the screen
     mov  bx, ax
