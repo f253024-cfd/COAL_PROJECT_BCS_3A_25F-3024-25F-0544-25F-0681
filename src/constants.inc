@@ -1,7 +1,7 @@
 ; constants.inc  -  Module 1: all named constants (screen, tiles, keys, physics)
 SCREEN_W        equ 320
 SCREEN_H        equ 200
-VIEW_H          equ 192             ; 12 map rows * 16 ; bottom 8 pixel rows stay black
+VIEW_H          equ 192             
 TILE            equ 16
 MAP_W           equ 60
 MAP_H           equ 12
@@ -10,11 +10,11 @@ WORLD_W         equ MAP_W*TILE      ; 960
 CAM_MAX         equ WORLD_W-SCREEN_W; 640 = last camera position
 MARIO_MAX_X     equ WORLD_W-16
 VIDEO_SEG       equ 0A000h
-FB_PARAS        equ 0FA0h           ; 64000 bytes = 4000 paragraphs
+FB_PARAS        equ 0FA0h          
 HUD_H           equ 16
 GROUND_Y        equ 160             ; feet y when standing on row 9
 POLE_X          equ 56*TILE
-POLE_MARIO_X    equ POLE_X-8        ; Mario snaps here while sliding
+POLE_MARIO_X    equ POLE_X-8        
 POLE_BASE_Y     equ 9*TILE          ; top of the base block (feet y at the bottom)
 CASTLE_X        equ 58*TILE
 
