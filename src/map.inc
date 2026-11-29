@@ -1,9 +1,4 @@
-; map.inc  -  Module 3: level map, GetTile / SetTile / SolidAt, DrawTile, DrawMap
-; GetTile(px, py)
-;   purpose : convert a pixel position to the tile code of the WORKING map (row*60 + column with shifts)
-;   inputs  : [bp+6] = pixel x, [bp+4] = pixel y, pushed in that order
-;   outputs : AX = tile code; above or below the map = sky (0), beyond the level sides = solid ground
-;   changes : AX only (BX and CX are saved); removes its 2 parameters (ret 4)
+
 GetTile:
     push bp
     mov  bp, sp
