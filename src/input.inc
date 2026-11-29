@@ -35,10 +35,23 @@ Int09Handler:
     mov  byte [kb_ext], 1
     jmp  .eoi
 .notE0:
-    cmp  al, 0E1h
-    je   .eoi
+        cmp  al, 0E1h
+    jne  .check_e1
+    mov  byte [kb_ext], 85h
+    jmp  .eoi
+
+.check_e1:
+    test byte [kb_ext], 80h
+    jz   .check_extended
+    dec  byte [kb_ext]
+    cmp  byte [kb_ext], 80h
+    jne  .eoi
+    mov  byte [kb_ext], 0
+    jmp  .eoi
+
+.check_extended:
     mov  bl, al
-    and  bl, 7Fh                ; scan code without the release bit
+    and  bl, 7Fh
     cmp  byte [kb_ext], 0
     je   .normal
     mov  byte [kb_ext], 0
