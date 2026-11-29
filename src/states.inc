@@ -107,10 +107,12 @@ DrawTitleScreen:
     push ax
     push word 0
     push word T_BRICK
-    call DrawTile
-    push ax
-    push word 176
-    push word T_BRICK
+      call DrawTile
+mov ax, si
+shl ax, 4
+push ax
+push word 176
+  push word T_BRICK
     call DrawTile
     inc  si
     cmp  si, 20
