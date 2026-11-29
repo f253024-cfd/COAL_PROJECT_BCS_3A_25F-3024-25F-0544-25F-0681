@@ -1,10 +1,4 @@
-; states.inc  -  Module 14 (state machine, screens) and Module 15 (win / lose / restart)
-; The main loop calls state_table[state*2] once per frame.
-; ResetLevel
-;   purpose : put map, enemies, hero, camera and clock back to the level start
-;   inputs  : none
-;   outputs : none (map, enemy table, hero, cam_x, m_time, clock variables reset)
-;   changes : no registers (AX is saved and restored)
+
 ResetLevel:
     push ax
     call ResetMap
