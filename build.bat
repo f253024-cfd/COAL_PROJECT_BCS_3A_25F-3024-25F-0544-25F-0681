@@ -15,6 +15,6 @@ if errorlevel 1 (
     pause
     exit /b 1
 )
-
+;this is actually code
 echo BUILD SUCCESSFUL: MARIO.COM
 pause
