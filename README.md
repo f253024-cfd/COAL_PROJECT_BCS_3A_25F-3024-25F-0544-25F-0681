@@ -55,3 +55,19 @@ Walking animation (stand/run frames, Goomba mirror).
 
 ## Known limitations
 No sound, one level, no high-score file.
+## Module 6–10: Camera and Player System
+
+### Camera Module (Module 6)
+The camera system manages the visible portion of the game world. It keeps the player within the screen view while the player moves through the level.
+
+### Input Module (Modules 7–8)
+The input system handles keyboard controls and user interaction. It manages keyboard input so the game can respond to player actions.
+
+### Player Module (Modules 9–10)
+The player system manages the main character's movement and gameplay actions, including horizontal movement and jumping.
+
+### Testing
+- Check that the player responds to the movement keys.
+- Check that the camera updates as the player moves.
+- Check that jumping and movement work during gameplay.
+- 
