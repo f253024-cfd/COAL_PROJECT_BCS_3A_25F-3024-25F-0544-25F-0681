@@ -55,3 +55,20 @@ Walking animation (stand/run frames, Goomba mirror).
 
 ## Known limitations
 No sound, one level, no high-score file.
+## Module 11–15: Enemies, Blocks, HUD, Game States and Rendering
+
+### Enemy Module (Module 11)
+Handles enemy-related game functionality and enemy behaviour.
+
+### Blocks and HUD Modules (Modules 12–13)
+The blocks module manages interactive blocks, while the HUD displays gameplay information to the player.
+
+### Game States and Rendering Modules (Modules 14–15)
+The states module manages different game screens and states. The rendering module handles drawing game elements on the screen.
+
+### Testing
+- Check enemy behaviour during gameplay.
+- Check block interactions.
+- Check HUD information.
+- Check transitions between game states.
+- Check that game elements render correctly.
