@@ -66,6 +66,12 @@ SetTile:
     mov  bp, sp
     push ax
     push bx
+    mov  ax, [bp+8]
+    cmp  ax, MAP_W
+    jae  .done
+    mov  ax, [bp+6]
+    cmp  ax, MAP_H
+    jae  .done
     mov  ax, [bp+6]             ; ty
     mov  bx, ax
     shl  ax, 6
@@ -76,6 +82,7 @@ SetTile:
     mov  al, [bp+4]
     mov  [map_work+bx], al
     pop  bx
+.done:
     pop  ax
     pop  bp
     ret  6
